@@ -8,3 +8,9 @@ export function registerEntry(tickets, code, eventId) {
   ticket.checkedIn = true
   return {ok: true, ticket}
 }
+
+// Porcentaje de asistencia: entradas con ingreso registrado sobre entradas emitidas.
+export function attendanceRate(tickets) {
+  if (!tickets.length) return 0
+  return Math.round(100 * tickets.filter(t => t.checkedIn).length / tickets.length)
+}

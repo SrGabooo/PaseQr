@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {registerEntry} from './checkin.js'
+import {registerEntry, attendanceRate} from './checkin.js'
 
 const tickets = () => [
   {id: 't1', eventId: 'e1', name: 'Invitado Ficticio', code: 'PASE-PRUEBA1', checkedIn: false},
@@ -22,4 +22,12 @@ test('Un código de otro evento o inexistente se rechaza', () => {
   assert.equal(registerEntry(list, 'PASE-PRUEBA2', 'e1').ok, false)
   assert.equal(registerEntry(list, 'NO-EXISTE', 'e1').ok, false)
   assert.equal(list[1].checkedIn, false)
+})
+
+test('La asistencia se calcula sobre las entradas emitidas', () => {
+  const list = tickets()
+  assert.equal(attendanceRate([]), 0)
+  assert.equal(attendanceRate(list), 0)
+  registerEntry(list, 'PASE-PRUEBA1', 'e1')
+  assert.equal(attendanceRate(list), 50)
 })

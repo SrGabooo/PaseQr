@@ -71,12 +71,15 @@ small {font-size:.83rem;color:var(--muted);font-weight:450}
 #capacity {margin:22px 0 8px;font-weight:500;font-size:.86rem}
 .meter {width:min(100%,320px);height:6px;background:#ffffff38;border-radius:10px}
 .meter div {border-radius:inherit;height:100%;background:#64eed1;transition:width .3s}
-#stats {display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0;border-bottom:1px solid var(--line)}
-.stat {gap:13px;padding:0 10%;border-left:1px solid var(--line)}
+#stats {display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0;border-bottom:1px solid var(--line)}
+.stat {gap:13px;padding:0 6%;border-left:1px solid var(--line)}
 .stat:first-child {border:0}
 .stat .icon {width:43px;height:43px;padding:11px;border-radius:13px;color:var(--primary);background:var(--lavender)}
 .stat.person .icon {color:#176fb6;background:#e5f3ff}
 .stat.ok .icon {color:#087660;background:#d9faf1}
+.stat.rate .icon {color:#b4560b;background:#fff1e0}
+.rateBar {display:block;width:90px;height:6px;margin-top:5px;border-radius:9px;background:#fde6cc;overflow:hidden}
+.rateBar span {display:block;height:100%;background:#e8811f;border-radius:9px;transition:width .4s}
 .stat strong {display:block;font-weight:650;font-size:1.65rem;line-height:1.2}
 .stat small {font-size:.9rem;font-weight:500}
 .roster {padding:26px 30px 18px}

@@ -1,5 +1,5 @@
 import { loadWorkspace, saveWorkspace } from './store.js'
-import { registerEntry } from './checkin.js'
+import { registerEntry, attendanceRate } from './checkin.js'
 
 const get = id => document.getElementById(id)
 const paths = {
@@ -11,6 +11,7 @@ const paths = {
   edit: 'M14 5l5 5M3 21l1-5L17 3a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20z',
   scan: 'M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M2 12h20M8 7v2m4-2v2m4-2v2m-8 6v2m4-2v2m4-2v2',
   person: 'M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM3 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-12h5m-2.5-2.5v5',
+  rate: 'M4 20V10m6 10V4m6 16v-7m6 7H2',
   ok: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zm-13 0 3 3 5-6',
   left: 'M15 6l-6 6 6 6',
   right: 'M9 6l6 6-6 6',
@@ -125,11 +126,18 @@ function render() {
   for (const [key, name, count] of [
     ['ticket', 'Entradas emitidas', tickets.length],
     ['person', 'Cupos libres', info.capacity - tickets.length],
-    ['ok', 'Ingresos', tickets.filter(t => t.checkedIn).length]
+    ['ok', 'Ingresos', tickets.filter(t => t.checkedIn).length],
+    ['rate', 'Asistencia', attendanceRate(tickets) + '%']
   ]) {
     const item = el('div', 'stat ' + key)
     const value = el('div')
     value.append(el('small', '', name), el('strong', '', String(count)))
+    if (key === 'rate') {
+      const bar = el('span', 'rateBar')
+      bar.append(el('span'))
+      bar.firstChild.style.width = attendanceRate(tickets) + '%'
+      value.append(bar)
+    }
     item.append(icon(key), value)
     stats.append(item)
   }
